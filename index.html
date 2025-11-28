@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jemur.in - Peta Cuaca & Estimasi Kering</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGO (New Feature) -->
+    <!-- Pastikan file gambar bernama 'logo.png' -->
+    <img src="logo.png" class="app-logo" alt="Jemur.in Logo">
+
+    <!-- SEARCH BAR -->
+    <div class="top-bar">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="search-input" placeholder="Cari kecamatan / kota...">
+            <button id="search-btn" onclick="executeSearch()"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <ul id="search-results" class="hidden"></ul>
+    </div>
+
+    <!-- MAP CONTAINER -->
+    <div id="map"></div>
+
+    <!-- GPS BUTTON -->
+    <div class="map-controls">
+        <button id="btn-gps" onclick="useMyLocation()">
+            <i class="fa-solid fa-location-crosshairs"></i>
+        </button>
+    </div>
+
+    <!-- MODAL POPUP -->
+    <div id="result-modal" class="modal-overlay">
+        <!-- class theme akan di-inject JS disini -->
+        <div class="modal-content" id="modal-card">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            
+            <!-- Header Status -->
+            <div id="modal-header">
+                <span class="badge" id="status-badge">LOADING</span>
+                <div class="icon-circle">
+                    <i id="main-icon" class="fa-solid fa-circle-notch fa-spin"></i>
+                </div>
+                <h2 id="status-title">Menganalisis...</h2>
+                <p id="status-desc">Mengambil data cuaca...</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('today')">Hari Ini</button>
+                <button class="tab-btn" onclick="switchTab('tomorrow')">Besok</button>
+            </div>
+
+            <!-- Body Content -->
+            <div class="modal-body">
+                
+                <!-- Estimasi Waktu Kering -->
+                <div class="drying-time-box">
+                    <div class="dt-icon"><i class="fa-solid fa-stopwatch"></i></div>
+                    <div class="dt-info">
+                        <small>Estimasi Kering</small>
+                        <strong id="drying-estimate">Menghitung...</strong>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <i class="fa-solid fa-temperature-half"></i>
+                        <span class="val" id="val-temp">-</span>
+                        <span class="lbl">Suhu</span>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-droplet"></i>
+                        <span class="val" id="val-hum">-</span>
+                        <span class="lbl">Lembab</span>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-wind"></i>
+                        <span class="val" id="val-wind">-</span>
+                        <span class="lbl">Angin</span>
+                    </div>
+                </div>
+
+                <!-- Forecast List -->
+                <div class="forecast-section">
+                    <h4 id="forecast-label">Prediksi 4 Jam Kedepan</h4>
+                    <div id="forecast-list"></div>
+                </div>
+
+                <!-- Notifikasi -->
+                <div class="notif-box">
+                    <div class="notif-txt">
+                        <strong>Alarm Hujan</strong>
+                        <small>Ingatkan jika hujan turun</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="notif-chk" onchange="toggleNotif()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

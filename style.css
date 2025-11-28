@@ -1,0 +1,154 @@
+:root {
+    --bg-overlay: rgba(0, 0, 0, 0.6);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body { height: 100vh; width: 100vw; overflow: hidden; background: #eee; }
+
+/* MAP */
+#map { height: 100%; width: 100%; position: absolute; top: 0; left: 0; z-index: 1; }
+
+/* LOGO STYLING (NEW) */
+.app-logo {
+    position: fixed; /* Tetap di posisi meski discroll */
+    top: 20px;
+    right: 20px;
+    width: 200px; /* Atur ukuran logo disini */
+    height: auto;
+    z-index: 3000; /* Paling atas (di atas Peta & Search) */
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); /* Efek bayangan */
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+.app-logo:hover { transform: scale(1.05); }
+
+/* SEARCH BAR */
+.top-bar {
+    position: absolute; top: 20px; left: 20px; /* Pindah ke Kiri agar tidak nabrak logo */
+    width: 60%; /* Perkecil lebar agar muat */
+    max-width: 350px; z-index: 2000;
+}
+
+.search-box {
+    background: white; border-radius: 50px; padding: 5px 20px;
+    display: flex; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.search-box input { flex: 1; border: none; padding: 12px; outline: none; font-size: 1rem; }
+.search-icon { color: #aaa; margin-right: 8px; }
+#search-btn { background: none; border: none; color: #333; cursor: pointer; font-size: 1.1rem; }
+
+#search-results {
+    background: white; margin-top: 10px; border-radius: 15px;
+    max-height: 200px; overflow-y: auto; list-style: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+#search-results li { padding: 12px 20px; border-bottom: 1px solid #f1f1f1; cursor: pointer; font-size: 0.9rem; }
+#search-results li:hover { background: #f9f9f9; }
+
+/* GPS BUTTON */
+.map-controls { position: absolute; bottom: 30px; right: 20px; z-index: 2000; }
+#btn-gps {
+    width: 55px; height: 55px; border-radius: 50%; background: #2d3436; color: white;
+    border: none; font-size: 1.3rem; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    cursor: pointer; transition: transform 0.2s; display: flex; align-items: center; justify-content: center;
+}
+
+/* MODAL OVERLAY */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--bg-overlay); backdrop-filter: blur(4px);
+    z-index: 9999; display: flex; justify-content: center; align-items: flex-end;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+
+@media (min-width: 768px) {
+    .modal-overlay { align-items: center; }
+    .modal-content { border-radius: 25px; margin-bottom: 0; }
+    
+    /* Pada Desktop, kembalikan Search ke tengah karena layar lebar */
+    .top-bar { left: 50%; transform: translateX(-50%); width: 90%; }
+}
+
+/* Mobile Adjustment for Logo & Search */
+@media (max-width: 480px) {
+    .app-logo { width: 70px; top: 15px; right: 15px; }
+    .top-bar { top: 15px; left: 15px; width: 65%; }
+}
+
+.modal-content {
+    background: white; width: 100%; max-width: 450px;
+    border-radius: 25px 25px 0 0; 
+    box-shadow: 0 -5px 30px rgba(0,0,0,0.3);
+    transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    max-height: 85vh; overflow-y: auto; position: relative;
+}
+.modal-overlay.active .modal-content { transform: translateY(0); }
+
+/* HEADER */
+#modal-header {
+    padding: 30px 20px 20px 20px; text-align: center; color: white;
+    background: #95a5a6; transition: background 0.3s ease;
+}
+.icon-circle i { font-size: 3.5rem; margin-bottom: 10px; display: block; }
+#status-title { font-size: 1.5rem; margin-bottom: 5px; color: white !important; }
+#status-desc { font-size: 0.9rem; opacity: 0.9; color: white !important; }
+.badge { background: rgba(255,255,255,0.25); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; display: inline-block; margin-bottom: 10px; }
+
+.close-btn {
+    position: absolute; top: 15px; right: 20px; background: rgba(0,0,0,0.2); border: none;
+    width: 30px; height: 30px; border-radius: 50%; color: white; cursor: pointer; z-index: 10;
+}
+
+.modal-body { padding: 20px; transition: background 0.3s ease; }
+
+/* THEMES */
+.theme-super #modal-header { background-color: #27ae60 !important; }
+.theme-super .modal-body { background-color: #eafaf1 !important; }
+.theme-super .val, .theme-super .dt-icon { color: #219150; }
+
+.theme-aman #modal-header { background-color: #2980b9 !important; }
+.theme-aman .modal-body { background-color: #eaf2f8 !important; }
+.theme-aman .val, .theme-aman .dt-icon { color: #2980b9; }
+
+.theme-warn #modal-header { background-color: #f39c12 !important; }
+.theme-warn .modal-body { background-color: #fef9e7 !important; }
+.theme-warn .val, .theme-warn .dt-icon { color: #d35400; }
+
+.theme-danger #modal-header { background-color: #c0392b !important; }
+.theme-danger .modal-body { background-color: #fdedec !important; }
+.theme-danger .val, .theme-danger .dt-icon { color: #c0392b; }
+
+/* COMPONENTS */
+.drying-time-box {
+    background: white; padding: 15px; border-radius: 12px;
+    display: flex; align-items: center; gap: 15px;
+    margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.dt-icon { font-size: 1.8rem; }
+.dt-info small { color: #777; display: block; font-size: 0.8rem; }
+.dt-info strong { font-size: 1.1rem; color: #333; }
+
+.tabs { display: flex; background: rgba(0,0,0,0.05); margin: -20px 20px 15px 20px; border-radius: 12px; padding: 5px; position: relative; z-index: 5; backdrop-filter: blur(5px); }
+.tab-btn { flex: 1; padding: 10px; border: none; background: none; border-radius: 8px; font-weight: 600; color: #666; cursor: pointer; }
+.tab-btn.active { background: white; color: #333; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.stat-box { background: white; padding: 15px; border-radius: 12px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+.stat-box i { color: #aaa; margin-bottom: 5px; font-size: 1rem; }
+.stat-box .val { display: block; font-weight: 700; font-size: 1.1rem; }
+.stat-box .lbl { font-size: 0.7rem; color: #999; }
+
+.forecast-section h4 { font-size: 0.9rem; color: #666; margin-bottom: 10px; }
+.forecast-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 0.9rem; }
+
+.notif-box { display: flex; justify-content: space-between; align-items: center; background: white; padding: 15px; border-radius: 12px; margin-top: 10px; border: 1px solid rgba(0,0,0,0.05); }
+.notif-txt small { display: block; color: #777; font-size: 0.75rem; }
+.switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: #2d3436; }
+input:checked + .slider:before { transform: translateX(18px); }
+.hidden { display: none !important; }
